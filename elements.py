@@ -52,6 +52,7 @@ class Tile(pygame.sprite.Sprite):
         except:
             print(self.image)
             print(self.color)
+        # reset memory of last move.    
         self.next_move = None
         
     def move(self, direction: Dir):
@@ -164,6 +165,7 @@ class Sandbox:
                 return Dir.STILL  # Output STILL ! for Water coloration
     
     def check_reaction(self,j,i):
+        '''Acid Behavior '''
         if j == GRIDHEIGHT - 1:
             self.del_tile(i,j)
             return True
@@ -237,10 +239,7 @@ class Sandbox:
                         particle.move(mov)
                         new_matrix[j+mov[0]][i+mov[1]] = particle
                     else:
-                        new_matrix[j][i] = particle
-                 
-                      
-                        
+                        new_matrix[j][i] = particle                  
         
         self.sm = new_matrix
         self.sprites.update()
@@ -257,7 +256,6 @@ class Sandbox:
                     self.add_tile(x+j, y+i, self.elements[self.toggle])
                 
     
-
 
 def check_col(i):
     if 0 < i < GRIDWIDTH - 1:
@@ -305,8 +303,3 @@ class Arlist:
         vec_out.append(n_seq)
         vec_out.append(value)
         return vec_out
-
-# test
-# print(Arlist(5))
-
-A = Tile( 0, 0, (100,100,100))
